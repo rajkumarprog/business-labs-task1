@@ -1,0 +1,2 @@
+User-agent: *
+Disallow: /support/solutions/articles/222

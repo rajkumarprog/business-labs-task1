@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Knowledge Brain</title>
+<style>
+  body { font-family: system-ui, sans-serif; max-width: 760px; margin: 2rem auto; padding: 0 1rem; color: #222; }
+  h1 { font-size: 1.4rem; } h2 { font-size: 1.1rem; margin-top: 2rem; }
+  form { display: flex; gap: .5rem; }
+  input, textarea { flex: 1; padding: .6rem; font-size: 1rem; border: 1px solid #bbb; border-radius: 6px; }
+  button { padding: .6rem 1rem; font-size: 1rem; border: 0; border-radius: 6px; background: #2b59c3; color: #fff; cursor: pointer; }
+  .msg { border: 1px solid #ddd; border-radius: 8px; padding: .8rem 1rem; margin: 1rem 0; }
+  .q { font-weight: 600; } .unknown { border-color: #e0a100; background: #fff8e6; }
+  .src a { display: block; font-size: .9rem; } .meta { color: #777; font-size: .8rem; }
+  .imgs img { max-width: 220px; margin: .3rem .3rem 0 0; border: 1px solid #ddd; }
+  .task { border-top: 1px solid #eee; padding: .6rem 0; }
+</style>
+</head>
+<body>
+<h1>Knowledge Brain: Brilliant Directories help center</h1>
+<form id="ask">
+  <input id="question" placeholder="Ask a question, e.g. How do I refund a member?" required minlength="3">
+  <button>Ask</button>
+</form>
+<div id="chat"></div>
+
+<h2>Questions waiting for a human expert</h2>
+<div id="tasks">Loading...</div>
+
+<script>
+const chat = document.getElementById("chat");
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+document.getElementById("ask").addEventListener("submit", async e => {
+  e.preventDefault();
+  const q = document.getElementById("question").value;
+  const res = await fetch("/ask", {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify({question: q})});
+  const a = await res.json();
+  if (!res.ok) { alert("Please type a longer question."); return; }
+  const div = document.createElement("div");
+  div.className = "msg" + (a.known ? "" : " unknown");
+  div.innerHTML = `<div class="q">${esc(a.question)}</div><p>${esc(a.answer)}</p>` +
+    (a.sources.length ? `<div class="src"><b>Sources</b>${a.sources.map(s => `<a href="${esc(s.url)}" target="_blank">${esc(s.title)}</a>`).join("")}</div>` : "") +
+    (a.images.length ? `<div class="imgs">${a.images.map(i => `<img src="${esc(i.src)}" title="${esc(i.caption)}" alt="${esc(i.caption)}">`).join("")}</div>` : "") +
+    `<div class="meta">mode: ${esc(a.mode)} · score: ${a.top_score.toFixed(2)}</div>`;
+  chat.prepend(div);
+  loadTasks();
+});
+
+async function loadTasks() {
+  const tasks = await (await fetch("/expert-tasks")).json();
+  const box = document.getElementById("tasks");
+  if (!tasks.length) { box.textContent = "None right now."; return; }
+  box.innerHTML = tasks.map(t => `<div class="task"><div>${esc(t.question)}</div>
+    <form data-id="${t.id}"><textarea rows="2" placeholder="Expert answer"></textarea><button>Save answer</button></form></div>`).join("");
+  box.querySelectorAll("form").forEach(f => f.addEventListener("submit", async e => {
+    e.preventDefault();
+    const answer = f.querySelector("textarea").value;
+    await fetch(`/expert-tasks/${f.dataset.id}/answer`, {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify({answer, expert_name: "expert"})});
+    loadTasks();
+  }));
+}
+loadTasks();
+</script>
+</body>
+</html>

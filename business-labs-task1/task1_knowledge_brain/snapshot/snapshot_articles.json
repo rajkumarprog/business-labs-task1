@@ -1,0 +1,385 @@
+[
+  {
+    "id": "5000674165",
+    "url": "https://support.brilliantdirectories.com/support/solutions/articles/5000674165-how-refunds-work",
+    "title": "How Refunds work",
+    "body": "The billing module lets the Admin issue refunds for transactions completed through the website.\nCheck with your payment merchant about its refund limits. Some gateways do not allow refunds, Authorize.net needs a 24-hour wait before a refund, some block refunds from third-party sites, and PayPal allows refunds for up to 6 months.\nTransactions made before a payment gateway change must be refunded directly inside the gateway account.\nTo process a refund: go to Admin, then My Members » Search Members. Search for the member, click Actions, then Payment History.\nIn the Transactions tab click Actions » Refund Payment, confirm with Yes, Continue, and the invoice moves to the Refunded tab.\nA refund does not stop an active subscription. Recurring members keep being billed until the subscription is cancelled manually.\nFor more help email support@brilliantdirectories.com or create a ticket from your account dashboard.",
+    "breadcrumb": [
+      "Finance",
+      "General Billing"
+    ],
+    "images": [
+      {
+        "src": "https://s3.amazonaws.com/cdn.freshdesk.com/data/helpdesk/attachments/production/12105107062/original/Wgr9ExbweToN7Xm9k-J3w48BeGwGDqtfoA.png",
+        "alt": "",
+        "context": "Member Actions menu with Payment History",
+        "description": ""
+      },
+      {
+        "src": "https://s3.amazonaws.com/cdn.freshdesk.com/data/helpdesk/attachments/production/12089849734/original/Qit0uqrSlA4B68uaKeLKJmFTYfMJdIjEgg.png",
+        "alt": "",
+        "context": "Transactions tab Actions menu with Refund Payment",
+        "description": ""
+      },
+      {
+        "src": "https://s3.amazonaws.com/cdn.freshdesk.com/data/helpdesk/attachments/production/12089849759/original/Eo46XRrKkCAqwK1dmgktyyMpSg5o3VMCfQ.png",
+        "alt": "",
+        "context": "Refunded tab showing the refunded invoice",
+        "description": ""
+      }
+    ],
+    "lastmod": "2026-06-05T02:46:19+05:30",
+    "fetched_at": "2026-12-14T08:15:00+00:00",
+    "source": "snapshot"
+  },
+  {
+    "id": "5000567728",
+    "url": "https://support.brilliantdirectories.com/support/solutions/articles/5000567728-how-do-i-cancel-payment-subscriptions-orders",
+    "title": "How Do I Cancel Payment Subscriptions - Orders",
+    "body": "An admin can end a member's subscription from three places: Finance > Transaction History, the member's Payment History > Subscriptions tab, or the member's Payment History > Transactions tab.\nEnding a subscription stops future payments and cancels its unpaid invoices.\nEach route shows a confirmation window with an optional box for the reason for cancelling. The reason is plain text, up to 1,000 characters.\nEnding a subscription does not deactivate the member's account. To hide the member from the website, change the member's status manually with Quick Edit.\nFrom Transaction History: search for the member, open the invoice tab, and choose Actions > End Subscription. The option only shows for invoices tied to an active subscription.\nFrom the Subscriptions tab: go to My Members > Search Members, open Payment History from the member's Actions menu, then choose Actions > End Subscription.\nTo refund instead of cancelling, use Refund Payment on a paid invoice.",
+    "breadcrumb": [
+      "Finance",
+      "General Billing"
+    ],
+    "images": [
+      {
+        "src": "https://s3.amazonaws.com/cdn.freshdesk.com/data/helpdesk/attachments/production/12186358465/original/x0KIu3Mkw5nhf779Sj6UtCxpn8jzkX9q1g.png",
+        "alt": "Actions menu on a Transaction History invoice with End Subscription highlighted",
+        "context": "",
+        "description": ""
+      },
+      {
+        "src": "https://s3.amazonaws.com/cdn.freshdesk.com/data/helpdesk/attachments/production/12186367603/original/zoF3RqoBiu3SUDOk8fQn1QIDUS4NpWdcwQ.png",
+        "alt": "Confirm End Subscription window with the optional Reason for cancelling box",
+        "context": "",
+        "description": ""
+      },
+      {
+        "src": "https://s3.amazonaws.com/cdn.freshdesk.com/data/helpdesk/attachments/production/12186358467/original/LlQlUPvwvTJgj1yUIcq9Oek-cv707XGzAw.png",
+        "alt": "Member Payment History Subscriptions tab with the Actions menu and End Subscription highlighted",
+        "context": "",
+        "description": ""
+      }
+    ],
+    "lastmod": "2026-10-14T03:16:45+05:30",
+    "fetched_at": "2026-12-14T08:15:00+00:00",
+    "source": "snapshot"
+  },
+  {
+    "id": "5000673830",
+    "url": "https://support.brilliantdirectories.com/support/solutions/articles/5000673830-finance-payment-settings-setting-up-a-payment-gateway",
+    "title": "Finance » Payment Settings - Setting Up A Payment Gateway",
+    "body": "If the website has no account with a supported payment gateway, create one first. Stripe and PayPal are the most common choices.\nGo to Finance » Payment Settings and use the Add New Payment Gateway dropdown, then enter the credentials the gateway needs.\nPayments use the Website Currency set under General Settings > Localization.\nFor Stripe, each key must be 25 to 255 characters with no dots. The secret key field accepts a secret key starting with sk_ or a restricted key starting with rk_.\nTest the setup by signing up as a new member on the front end.\nAdding a new gateway does not move active subscriptions to it. The other gateways must be deleted for migration to happen.\nMoving between on-site gateways (Authorize.net, PayPal Website Payments Pro, PayPal Payflow Pro) keeps card details on file. Moves involving Stripe or off-site gateways generally do not carry billing details over.\nStripe Customer IDs can be imported with members using the stripe_customer_id field; values must start with cus_.\nTo delete a gateway, activate a new gateway first. The active gateway cannot be deleted.",
+    "breadcrumb": [
+      "Finance",
+      "Payment Settings"
+    ],
+    "images": [
+      {
+        "src": "https://s3.amazonaws.com/cdn.freshdesk.com/data/helpdesk/attachments/production/12159945105/original/bFrhPSZcRKGsJXG8FDL-Y4No-Zk7myrhLg.png",
+        "alt": "",
+        "context": "Finance Payment Settings, Add New Payment Gateway dropdown",
+        "description": ""
+      }
+    ],
+    "lastmod": "2026-07-15T21:46:59+05:30",
+    "fetched_at": "2026-12-14T08:15:00+00:00",
+    "source": "snapshot"
+  },
+  {
+    "id": "5000674169",
+    "url": "https://support.brilliantdirectories.com/support/solutions/articles/5000674169-how-to-download-invoices",
+    "title": "How To Download Invoices",
+    "body": "Members can view or download their invoices when the Downloadable PDF Invoices add-on is installed.\nTo check, an admin logs in as a member through My Members > Search Members and looks at the Billing Information section.\nThe Billing Details tab shows the last four digits of the card on file, or an Add Credit Card button.\nThe Billing Address button sets the address shown on invoices only, not the listing address.\nSubscription History lists open and cancelled subscriptions. Payment History lists paid invoices, and under Actions members can view or download each invoice.\nSection titles can be changed under Settings > Text Labels.\nSites that need GST, VAT or other taxes on invoices can use the Tax & VAT Manager add-on.",
+    "breadcrumb": [
+      "Finance",
+      "General Billing"
+    ],
+    "images": [
+      {
+        "src": "https://s3.amazonaws.com/cdn.freshdesk.com/data/helpdesk/attachments/production/12089795917/original/i8X1ACtmP1QE_lCF6IcOtwzdKneTsO5etg.png",
+        "alt": "",
+        "context": "Payment History with the Actions menu to view or download an invoice",
+        "description": ""
+      }
+    ],
+    "lastmod": "2026-06-02T22:13:01+05:30",
+    "fetched_at": "2026-12-14T08:15:00+00:00",
+    "source": "snapshot"
+  },
+  {
+    "id": "5000665570",
+    "url": "https://support.brilliantdirectories.com/support/solutions/articles/5000665570-ssl-https-faq",
+    "title": "SSL / HTTPS FAQ",
+    "body": "SSL lets payment pages use your own domain, helps visitors trust the site, may help search rankings, and protects the Admin area.\nThe SSL Security add-on gives one-click certificate install, HTTPS on all pages including the Member Dashboard and Admin area, automatic SSL after a domain change, and redirects from HTTP to HTTPS. It renews the certificate automatically while active.\nYou can also install your own third-party certificate through cPanel and open a ticket asking support to enable HTTPS routing. There is no charge for that, but support cannot help with self-installed certificates.\nOther options without the add-on are a free certificate from a public certificate authority (you renew it yourself) or Cloudflare once the domain uses its name servers.\nCAA records: most domains have none. If your domain has CAA records, add one at the root domain with Flag 0, Tag issue and Value sectigo.com. The certificate is issued during the next nightly check.\nBrilliant Directories Credits can be used for this add-on.",
+    "breadcrumb": [
+      "Add-On Documentation",
+      "Managed SSL Security"
+    ],
+    "images": [],
+    "lastmod": "2026-10-22T22:48:55+05:30",
+    "fetched_at": "2026-12-14T08:15:00+00:00",
+    "source": "snapshot"
+  },
+  {
+    "id": "5000682629",
+    "url": "https://support.brilliantdirectories.com/support/solutions/articles/5000682629-can-i-get-a-backup-of-my-website-data-",
+    "title": "Can I Get A Backup Of My Website Data?",
+    "body": "Brilliant Directories servers back up uploaded files and images monthly and every morning. Databases are backed up every morning and the last 14 days of daily copies are kept.\nRestoring from these server backups needs a Brilliant Directories developer.\nYou can also download your own backups. The two parts needed for a full restore are the Home Directory (uploaded files) and the databases.\nTo do it, log in to cPanel from the website's Admin area and open Backup. Not every plan includes it. From there you can download the Home Directory backup and each database, or restore them.\nThe Full Account Backup option cannot be downloaded on their hosting and returns an HTTP 401 error, so download the Home Directory and each database separately.",
+    "breadcrumb": [
+      "Get Started Here",
+      "Common Questions & Troubleshooting"
+    ],
+    "images": [
+      {
+        "src": "https://s3.amazonaws.com/cdn.freshdesk.com/data/helpdesk/attachments/production/12176764644/original/MFzoYVMG0DkiZhbO7xXh9RGDmBI78LpgWg.png",
+        "alt": "",
+        "context": "cPanel Backup page",
+        "description": ""
+      }
+    ],
+    "lastmod": "2026-11-12T00:09:58+05:30",
+    "fetched_at": "2026-12-14T08:15:00+00:00",
+    "source": "snapshot"
+  },
+  {
+    "id": "5000682632",
+    "url": "https://support.brilliantdirectories.com/support/solutions/articles/5000682632-301-redirects",
+    "title": "301 Redirects",
+    "body": "301 redirects permanently send visitors and search engines from an old address to a new one. They are managed on the 301 Redirect Rules page in Developer Hub.\nThe system creates redirects automatically when a member's profile URL changes, for example a new business name or address.\nTo add one, click New Redirect Rule. Enter the Source as a path without the domain or leading slash, and the Destination as a site path or a full external address. A single / sends visitors to the homepage. Several redirects can be saved at once.\nThe form rejects Sources that start with http, www. or a slash, and Destinations that are the same as the Source.\nThe Edit Redirect drawer lets you change a redirect and add admin notes. Test Redirect opens the Source in a new tab.\nSingle deletions cannot be undone. Bulk deletion asks you to type the number of selected redirects to confirm.\nThe Broken redirects filter lists redirects whose destination page does not exist on the site. Redirects can also be imported from a CSV file.",
+    "breadcrumb": [
+      "Developer Hub",
+      "301 Redirects"
+    ],
+    "images": [
+      {
+        "src": "https://s3.amazonaws.com/cdn.freshdesk.com/data/helpdesk/attachments/production/12187972978/original/EiSl5IJV9sB8WQ8GOGzYLOuTsVJn0EQzFw.png",
+        "alt": "301 Redirect Rules page with Import CSV (1), New Redirect Rule (2), search and filters (3 to 6), Export CSV (7), Show or hide columns (8) and a row's Actions menu (9) numbered.",
+        "context": "",
+        "description": ""
+      },
+      {
+        "src": "https://s3.amazonaws.com/cdn.freshdesk.com/data/helpdesk/attachments/production/12186415521/original/vvwCCid9qRLDlbEZzb98c1UpLHq50UZV4Q.png",
+        "alt": "New Redirect Rule drawer with the instructions (1), Source URL (2), Destination URL (3), Add Another Redirect (4) and Cancel and Save (5).",
+        "context": "",
+        "description": ""
+      },
+      {
+        "src": "https://s3.amazonaws.com/cdn.freshdesk.com/data/helpdesk/attachments/production/12187972974/original/sRH0jeA7YaMi6f32UMJrY-IzyPKWYQu1aw.png",
+        "alt": "Redirect list filtered to Broken redirects (1) with the note below the filters explaining what counts as a broken redirect (2).",
+        "context": "",
+        "description": ""
+      }
+    ],
+    "lastmod": "2026-11-05T22:24:00+05:30",
+    "fetched_at": "2026-12-14T08:15:00+00:00",
+    "source": "snapshot"
+  },
+  {
+    "id": "5000682637",
+    "url": "https://support.brilliantdirectories.com/support/solutions/articles/5000682637-is-there-a-cancellation-fee-to-close-my-online-directory-",
+    "title": "Is There A Cancellation Fee To Close My Online Directory?",
+    "body": "No, cancel anytime free of charge.\nWe ask that a timely notice is given to us before cancelling your account so we may work with you to properly close the directory.\nFor additional assistance email support@brilliantdirectories.com or create a ticket inside your account dashboard.",
+    "breadcrumb": [
+      "Get Started Here",
+      "Common Questions & Troubleshooting"
+    ],
+    "images": [],
+    "lastmod": "2021-04-15T05:47:47+05:30",
+    "fetched_at": "2026-12-14T08:15:00+00:00",
+    "source": "snapshot"
+  },
+  {
+    "id": "5000558475",
+    "url": "https://support.brilliantdirectories.com/support/solutions/articles/5000558475-how-to-import-members-via-csv-file",
+    "title": "How To Import Members Via CSV File",
+    "body": "Member CSV imports need clean plain-text data in the right columns. Template and example files are provided: an all-fields version and a basic version.\nKeep the header row spelling unchanged, delete the instruction rows 2 to 4 before importing, and remove empty columns.\nThe profession_name column holds the top-level category, and the services column holds comma-separated sub-categories. Names must match the Directory Planner exactly.\nUse full URLs with http:// for image and social fields. Format ZIP codes as text to keep leading zeros. Set listing_type to Company or Individual. Do not fill both name and first_name/last_name.\nOptional stripe_customer_id, subscription_start_date and billing_cycle fields can be included; the last two must be used together and only for paid plans.\nTo import: open List Actions in Search Members and choose Import Members via CSV File. Select a membership plan and ACTIVE or NOT ACTIVE status, optionally create a member tag, set advanced options, upload the file, review the Data Map, then confirm.\nImports that exceed the member limit are blocked. After importing, sync members with Google Maps. Service Areas cannot be imported.",
+    "breadcrumb": [
+      "My Members",
+      "Import Members"
+    ],
+    "images": [
+      {
+        "src": "https://s3.amazonaws.com/cdn.freshdesk.com/data/helpdesk/attachments/production/12186367409/original/7jHFR6x9c1zD9ALuOHV4OI6N73nMIVCF3w.png",
+        "alt": "Search Members List Actions menu with Import Members via CSV File highlighted",
+        "context": "",
+        "description": ""
+      },
+      {
+        "src": "https://s3.amazonaws.com/cdn.freshdesk.com/data/helpdesk/attachments/production/12186370641/original/eNn_0kzkFRl9HVUy3V78Dy9CiTdThiZngA.png",
+        "alt": "Import Members Data Map with preview values and Continue with Import",
+        "context": "",
+        "description": ""
+      },
+      {
+        "src": "https://s3.amazonaws.com/cdn.freshdesk.com/data/helpdesk/attachments/production/12186370643/original/pCssIp1esFX8TiUYS5KGs5_5Fh60Zv9ing.png",
+        "alt": "Import File Exceeds Member Limit message",
+        "context": "",
+        "description": ""
+      }
+    ],
+    "lastmod": "2026-10-14T03:16:39+05:30",
+    "fetched_at": "2026-12-14T08:15:00+00:00",
+    "source": "snapshot"
+  },
+  {
+    "id": "5000681841",
+    "url": "https://support.brilliantdirectories.com/support/solutions/articles/5000681841-how-to-send-emails-through-a-gmail-account",
+    "title": "How To Send Emails Through A Gmail Account",
+    "body": "To send email from your website address through Gmail, open Gmail settings from the gear icon and go to the Accounts and Import tab.\nUnder Send mail as, add a new email address. Enter the address, then the SMTP server, the username on that domain and the account password. The port or SSL settings may need changing.\nSave the account, then verify it by clicking the link Google emails to that address, or by entering the confirmation code in Gmail settings.\nIf the verification email does not arrive, check the Spam folder.",
+    "breadcrumb": [
+      "Developer Hub",
+      "cPanel Dashboard"
+    ],
+    "images": [],
+    "lastmod": "2026-06-10T03:31:01+05:30",
+    "fetched_at": "2026-12-14T08:15:00+00:00",
+    "source": "snapshot"
+  },
+  {
+    "id": "5000682657",
+    "url": "https://support.brilliantdirectories.com/support/solutions/articles/5000682657-how-to-activate-staging-mode-coming-soon-splash-page-as-the-homepage",
+    "title": "How To Activate \"Staging Mode\" / \"Coming Soon\" Splash Page as the Homepage",
+    "body": "A coming soon page is shown while a site is still being built. Staging Mode turns it on.\nGo to SETTINGS, then GENERAL SETTINGS. In the General section open the Website Status dropdown and select Staging Mode.\nVisitors who go to the domain now see the coming soon splash page.\nStaging Mode adds noindex, nofollow to all pages so search engines do not crawl them until the site is switched back to Live Mode.\nAfter selecting Staging Mode an edit link appears; it opens the coming soon page. This page is not listed in My Content > Web Page Builder.\nIf the edit link does not appear, an update may need to be enabled from the main admin dashboard.",
+    "breadcrumb": [
+      "Settings",
+      "General Settings"
+    ],
+    "images": [
+      {
+        "src": "https://s3.amazonaws.com/cdn.freshdesk.com/data/helpdesk/attachments/production/12099129728/original/gH2nh807NWsTe2Oo3SY2HKw7RtBvlP71VA.png",
+        "alt": "",
+        "context": "General Settings, Website Status dropdown set to Staging Mode",
+        "description": ""
+      }
+    ],
+    "lastmod": "2024-10-29T22:06:15+05:30",
+    "fetched_at": "2026-12-14T08:15:00+00:00",
+    "source": "snapshot"
+  },
+  {
+    "id": "5000682662",
+    "url": "https://support.brilliantdirectories.com/support/solutions/articles/5000682662-how-to-connect-a-subdomain",
+    "title": "How To Connect A Subdomain",
+    "body": "A subdomain is an address like members.example.com. It can be the main address of a Brilliant Directories site, or point to an outside service.\nTo use a subdomain for your site: go to Settings > Domain Manager, start the domain connection and choose the option for a domain you own. Enter the full subdomain without www and click Check this address.\nIn the Point Domain step, add the CNAME record that Domain Manager shows at the provider that manages the parent domain's DNS. Click Check again, then Continue, review the addresses and click Switch to this address.\nIf the domain uses Brilliant Directories name servers, the record is created for you. Cloudflare may offer to add it automatically.\nTo point a subdomain to an outside service with Brilliant Directories name servers, go to Developer Hub > cPanel Dashboard > Zone Editor and create the record the service needs.\nDNS changes often work within minutes but can take longer to spread.",
+    "breadcrumb": [
+      "Developer Hub",
+      "cPanel Dashboard"
+    ],
+    "images": [],
+    "lastmod": "2026-09-23T22:32:00+05:30",
+    "fetched_at": "2026-12-14T08:15:00+00:00",
+    "source": "snapshot"
+  },
+  {
+    "id": "5000682660",
+    "url": "https://support.brilliantdirectories.com/support/solutions/articles/5000682660-installing-google-analytics-tracking-code-easy-method-",
+    "title": "Installing Google Analytics Tracking Code (easy method)",
+    "body": "To add Google Analytics 4, copy your Measurement ID from Google Analytics: open Admin for your property and search for Measurement ID.\nIn Brilliant Directories go to Settings » General Settings and open the Integrations tab. Paste the ID in the Google Analytics 4 field. It looks like G-XXXXXXX; this field only accepts GA4 IDs.\nOld Google Analytics 3 IDs start with UA- and no longer track. An existing GA3 ID shows in a read-only field with a deprecation alert; add your GA4 ID in the field below it.\nIf you already added GA4 through the HEAD section or Google Tag Manager, you do not need these steps.",
+    "breadcrumb": [
+      "Settings",
+      "General Settings"
+    ],
+    "images": [
+      {
+        "src": "https://s3.amazonaws.com/cdn.freshdesk.com/data/helpdesk/attachments/production/12127280769/original/-gw4OFb-FE-iDTSTZi3YeO9OdDO9RISC2w.png",
+        "alt": "",
+        "context": "General Settings Integrations tab",
+        "description": ""
+      },
+      {
+        "src": "https://s3.amazonaws.com/cdn.freshdesk.com/data/helpdesk/attachments/production/12127281374/original/b5FFBvStWs39BzqnpwiT2kUYJBezmv9YlA.png",
+        "alt": "",
+        "context": "Google Analytics 4 ID field",
+        "description": ""
+      }
+    ],
+    "lastmod": "2025-04-10T03:23:02+05:30",
+    "fetched_at": "2026-12-14T08:15:00+00:00",
+    "source": "snapshot"
+  },
+  {
+    "id": "5000682638",
+    "url": "https://support.brilliantdirectories.com/support/solutions/articles/5000682638-members-only-content",
+    "title": "Members-Only Content",
+    "body": "The Members-Only Content add-on makes visitors log in before they can see protected content. It can protect Web Pages, Member Posts and Member Listings. It comes with the VIP Add-Ons Club or can be bought separately.\nTo protect a web page: go to My Content » Web Page Builder, click Edit, set Protect Page to Only Allow Members, optionally limit it to specific membership plans, and save. Protected pages are set to NoIndex, NoFollow and left out of the sitemap.\nTo protect member posts: go to My Content » Edit Post Settings, edit the post type, and on the General Settings tab choose Protect This Post Type: None, Protect Search Results, Protect Detail Pages, or Both.\nTo protect member listings: go to Finance » Membership Plans » Edit » Search Visibility » Members-Only Access and choose Protect Profile Pages, Protect Contact Page or Protect Write a Review Page.\nVisitors who are not logged in see \"This Content Is For Members Only\" with login and join links. Members whose plan lacks access see \"This Content Is For Upgraded Members\".",
+    "breadcrumb": [
+      "Add-On Documentation",
+      "Members-Only Content"
+    ],
+    "images": [],
+    "lastmod": "2026-12-03T22:49:33+05:30",
+    "fetched_at": "2026-12-14T08:15:00+00:00",
+    "source": "snapshot"
+  },
+  {
+    "id": "5000558357",
+    "url": "https://support.brilliantdirectories.com/support/solutions/articles/5000558357-can-i-send-a-mass-email-campaign-using-brilliant-directories-",
+    "title": "Can I Send A Mass Email Campaign Using Brilliant Directories?",
+    "body": "The built-in email system is meant for active members who opted in to get emails from the site, such as a monthly newsletter, and for system emails like signup notices and lead emails.\nSending mass unsolicited emails to Claim Listings or an imported contact list may be treated as spam. It can break email laws, hurt your domain's sending reputation, and get future emails blocked or blacklisted.\nSpam can also affect other sites on the same server and may lead to account restrictions or termination.",
+    "breadcrumb": [
+      "Emails",
+      "Email FAQ"
+    ],
+    "images": [],
+    "lastmod": "2026-06-18T06:08:26+05:30",
+    "fetched_at": "2026-12-14T08:15:00+00:00",
+    "source": "snapshot"
+  },
+  {
+    "id": "5000614045",
+    "url": "https://support.brilliantdirectories.com/support/solutions/articles/5000614045-can-i-host-a-wordpress-site-on-brilliant-directories-",
+    "title": "Can I host a Wordpress site on Brilliant Directories?",
+    "body": "No, WordPress cannot be hosted on a Brilliant Directories account. The hosting account is only for the directory, and no third-party software, including WordPress, can be installed there.\nOption 1: show the directory inside a WordPress website hosted elsewhere, for example in a /directory folder. Go to Settings > Domain Manager, choose My WordPress website to get a license key, and enter it in the Brilliant Directories plugin for WordPress.\nOption 2: run WordPress separately on a subdomain such as blog.yourdomain.com, using WordPress.com or another web host.",
+    "breadcrumb": [
+      "Get Started Here",
+      "Common Questions & Troubleshooting"
+    ],
+    "images": [],
+    "lastmod": "2026-10-27T00:16:11+05:30",
+    "fetched_at": "2026-12-14T08:15:00+00:00",
+    "source": "snapshot"
+  },
+  {
+    "id": "5000649894",
+    "url": "https://support.brilliantdirectories.com/support/solutions/articles/5000649894-what-does-each-ticket-status-mean",
+    "title": "What Does Each Ticket Status Mean",
+    "body": "Each ticket in My Support Tickets shows a status. Use the All Statuses dropdown to filter tickets by status.\nOpen: the ticket was submitted and is being worked on.\nIn Progress: the development team is working on a fix.\nResponded: support has replied with a resolution or follow-up questions.\nResolved: the issue is ready to close. Replying reopens it; after 48 hours in Resolved it moves to Closed.\nClosed: the issue was resolved and the ticket is closed.\nPending: the ticket is on hold until more information or next steps are available.",
+    "breadcrumb": [
+      "Get Started Here",
+      "Using The Support Center"
+    ],
+    "images": [
+      {
+        "src": "https://s3.amazonaws.com/cdn.freshdesk.com/data/helpdesk/attachments/production/12174887591/original/g-D4OjOqfUM6-Pl7JhZ9Cahy_XCQvrvD1g.png",
+        "alt": "",
+        "context": "My Support Tickets module with ticket statuses",
+        "description": ""
+      }
+    ],
+    "lastmod": "2026-02-19T07:57:18+05:30",
+    "fetched_at": "2026-12-14T08:15:00+00:00",
+    "source": "snapshot"
+  },
+  {
+    "id": "5000682630",
+    "url": "https://support.brilliantdirectories.com/support/solutions/articles/5000682630-approving-member-reviews-from-the-admin",
+    "title": "Approving Member Reviews from the Admin",
+    "body": "When a review is submitted, the member who received it can approve or decline it from their Member Dashboard, depending on review settings.\nAdmins can approve or decline reviews from the Admin Area. Go to Interactions → Member Reviews to see all reviews and change each review's status.\nWhen changing a status, choose whether to send an email: Do Not Send Email Notifications, Email Member About This Update, Email Reviewer About This Update, or Email Member and Reviewer About This Update.\nReview statuses can also be changed in bulk.",
+    "breadcrumb": [
+      "Interactions",
+      "Member Reviews"
+    ],
+    "images": [
+      {
+        "src": "https://s3.amazonaws.com/cdn.freshdesk.com/data/helpdesk/attachments/production/12092491678/original/uG9qzIdSm08KfaTtEgi2eHdzA3TL6n4Yuw.png",
+        "alt": "",
+        "context": "Interactions, Member Reviews list with review status",
+        "description": ""
+      }
+    ],
+    "lastmod": "2026-10-20T21:35:20+05:30",
+    "fetched_at": "2026-12-14T08:15:00+00:00",
+    "source": "snapshot"
+  }
+]
