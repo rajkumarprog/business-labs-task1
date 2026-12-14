@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inbox Agent</title>
+<style>
+  body { font-family: system-ui, sans-serif; margin: 0; color: #1d2433; background: #f6f7f9; }
+  header { background: #1d2433; color: #fff; padding: 12px 20px; display: flex; gap: 16px; align-items: center; }
+  header h1 { font-size: 18px; margin: 0; flex: 1; }
+  .pill { font-size: 12px; padding: 3px 8px; border-radius: 10px; background: #e6e8ee; color: #1d2433; }
+  .ok { background: #d5f2de; } .bad { background: #fbd9d6; } .warn { background: #fdeec8; }
+  main { display: grid; grid-template-columns: 340px 1fr; height: calc(100vh - 50px); }
+  #list { overflow-y: auto; border-right: 1px solid #dde1e8; background: #fff; }
+  .item { padding: 10px 14px; border-bottom: 1px solid #eef0f4; cursor: pointer; }
+  .item:hover, .item.active { background: #eef3ff; }
+  .item b { display: block; font-size: 14px; }
+  .item span { font-size: 12px; color: #5b6475; }
+  #detail { padding: 20px; overflow-y: auto; }
+  textarea { width: 100%; min-height: 260px; font: 14px/1.5 system-ui, sans-serif; padding: 10px; box-sizing: border-box; }
+  button { padding: 8px 14px; border: 0; border-radius: 6px; background: #2d5bff; color: #fff; cursor: pointer; margin-right: 8px; }
+  button.secondary { background: #e6e8ee; color: #1d2433; }
+  .email { background: #fff; padding: 14px; border-radius: 8px; border: 1px solid #dde1e8; margin-bottom: 16px; white-space: pre-wrap; }
+  table { border-collapse: collapse; font-size: 13px; } td, th { padding: 4px 10px; border-bottom: 1px solid #eef0f4; text-align: left; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Inbox Agent</h1>
+  <span id="brain" class="pill">Knowledge Brain: checking…</span>
+  <button class="secondary" onclick="loadSample()">Load 50 sample emails</button>
+  <button class="secondary" onclick="showStats()">Learning stats</button>
+</header>
+<main>
+  <div id="list"></div>
+  <div id="detail"><p>Pick an email on the left. The agent drafts a reply from the help center; you send it, edit it, or write your own. It learns from what you send.</p></div>
+</main>
+<script>
+let current = null;
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+async function api(path, body) {
+  const r = await fetch(path, body === undefined ? {} : { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) });
+  const data = await r.json();
+  if (!r.ok) throw new Error(data.error || r.status);
+  return data;
+}
+async function health() {
+  const h = await api("/api/health");
+  $("brain").textContent = "Knowledge Brain: " + (h.brain === "ok" ? "connected" : "not running");
+  $("brain").className = "pill " + (h.brain === "ok" ? "ok" : "bad");
+}
+async function loadSample() { await api("/api/load-sample", {}); await renderList(); }
+async function renderList() {
+  const inbox = await api("/api/inbox");
+  $("list").innerHTML = inbox.map((e) => `<div class="item ${current === e.id ? "active" : ""}" onclick="open_('${e.id}')">
+    <b>${esc(e.subject)}</b><span>${esc(e.fromName)} · ${e.sent ? (e.sent.by === "agent" ? "auto-sent" : "sent") : e.draft ? "draft ready" : "new"}${e.draft ? " · " + e.draft.intent : ""}</span></div>`).join("") || "<p style='padding:14px'>Inbox is empty. Click “Load 50 sample emails”.</p>";
+}
+async function open_(id) {
+  current = id;
+  await renderList();
+  const inbox = await api("/api/inbox");
+  const e = inbox.find((x) => x.id === id);
+  let d = e.draft;
+  if (!d && !e.sent) { $("detail").innerHTML = "<p>Drafting…</p>"; d = await api(`/api/emails/${id}/draft`, {}); }
+  const sent = e.sent || (d && d.autoSend ? { by: "agent", text: d.text } : null);
+  $("detail").innerHTML = `
+    <div class="email"><b>${esc(e.subject)}</b> — ${esc(e.fromName)} &lt;${esc(e.from)}&gt;\n\n${esc(e.body)}</div>
+    <p><span class="pill">${d.intent}</span> <span class="pill">${d.mode} · ${d.promptVersion}</span>
+      ${d.flags.map((f) => `<span class="pill bad">${f}</span>`).join(" ")}
+      <span class="pill ${d.autoSend ? "ok" : "warn"}">${d.autoSend ? "sent automatically" : "needs a human"}: ${esc(d.autoSendReason)}</span></p>
+    ${sent ? `<h3>Sent (${sent.by})</h3><div class="email">${esc(sent.text)}</div>` : `
+    <textarea id="reply">${esc(d.text)}</textarea>
+    <p><button onclick="sendReply(false)">Send</button><button class="secondary" onclick="writeOwn()">Write my own instead</button></p>`}
+    ${d.sources.length ? `<p>Facts from: ${d.sources.map((s) => `<a href="${esc(s.url)}" target="_blank">${esc(s.title)}</a>`).join(", ")}</p>` : ""}`;
+}
+async function sendReply(humanWrote) {
+  const o = await api(`/api/emails/${current}/send`, { text: $("reply").value, humanWrote });
+  alert(`Sent. The agent recorded this as "${o.kind}" (similarity ${o.similarity}).`);
+  await open_(current);
+}
+function writeOwn() { $("reply").value = ""; $("reply").focus(); document.querySelector("#detail button").setAttribute("onclick", "sendReply(true)"); }
+async function showStats() {
+  const s = await api("/api/stats");
+  $("detail").innerHTML = `<h2>What the agent has learned</h2>
+    <table><tr><th>Kind of email</th><th>Handled</th><th>Sent unchanged</th><th>Edited</th><th>Auto-sent</th><th>Unchanged streak (20 = may send alone)</th><th></th></tr>
+    ${s.stats.map((r) => `<tr><td>${r.intent}</td><td>${r.handled}</td><td>${r.unchanged}</td><td>${r.edited}</td><td>${r.autoSent}</td><td>${r.streak}</td>
+      <td>${s.style[r.intent] && s.style[r.intent].history.length ? `<button class="secondary" onclick="undo('${r.intent}')">Undo last learned style</button>` : ""}</td></tr>`).join("")}</table>
+    <h3>Learned style</h3><pre>${esc(JSON.stringify(s.style, null, 2))}</pre>`;
+}
+async function undo(intent) { await api(`/api/learning/${intent}/undo`, {}); await showStats(); }
+health(); renderList();
+</script>
+</body>
+</html>

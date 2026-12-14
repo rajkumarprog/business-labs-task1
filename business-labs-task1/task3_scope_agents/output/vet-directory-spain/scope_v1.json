@@ -1,0 +1,233 @@
+{
+  "project": "vet-directory-spain",
+  "version": 1,
+  "requirements": [
+    {
+      "key": "member_import",
+      "title": "Import existing listings from a spreadsheet",
+      "quote": "About 300. They are all in an Excel spreadsheet, so we need to import them instead of typing them one by one.",
+      "detail": "they are all in an excel spreadsheet, so we need to import them instead of typing them one by one",
+      "priority": "must"
+    },
+    {
+      "key": "search_filters",
+      "title": "Search with filters",
+      "quote": "The search has to be better than the one on our old site. People complain it is slow and they cannot find anything.",
+      "detail": "the search has to be better than the one on our old site",
+      "priority": "must"
+    },
+    {
+      "key": "map_search",
+      "title": "Map view of listings",
+      "quote": "We would also like a map so people can see the clinics around them.",
+      "detail": "we would also like a map so people can see the clinics around them",
+      "priority": "must"
+    },
+    {
+      "key": "membership_plans",
+      "title": "Membership plans / tiers",
+      "quote": "Yes. We want three membership tiers: a free plan, a silver plan and a gold plan with a featured position. Clinics must be able to pay online with Stripe.",
+      "detail": "we want three membership tiers: a free plan, a silver plan and a gold plan with a featured position",
+      "priority": "must"
+    },
+    {
+      "key": "payments",
+      "title": "Online payments (card gateway)",
+      "quote": "Yes. We want three membership tiers: a free plan, a silver plan and a gold plan with a featured position. Clinics must be able to pay online with Stripe.",
+      "detail": "clinics must be able to pay online with stripe",
+      "priority": "must"
+    },
+    {
+      "key": "reviews",
+      "title": "Member reviews and ratings",
+      "quote": "Yes, we need reviews with stars, but we want to approve them before they appear.",
+      "detail": "yes, we need reviews with stars,",
+      "priority": "must"
+    },
+    {
+      "key": "multilingual",
+      "title": "Second language (Spanish)",
+      "quote": "Most of our users speak Spanish, so the site should be in Spanish and English.",
+      "detail": "most of our users speak spanish, so the site should be in spanish and english",
+      "priority": "must"
+    },
+    {
+      "key": "mobile_app",
+      "title": "Native mobile app",
+      "quote": "A mobile app would be nice, maybe later, next year. Not now.",
+      "detail": "a mobile app would be nice, maybe later, next year",
+      "priority": "later"
+    },
+    {
+      "key": "design_refresh",
+      "title": "Homepage and design refresh",
+      "quote": "It should look modern and be easy to use. Our current site looks old.",
+      "detail": "it should look modern and be easy to use",
+      "priority": "must"
+    },
+    {
+      "key": "coming_soon",
+      "title": "Coming-soon page before launch",
+      "quote": "We want to launch by March. Until then we need a coming soon page so clinics can pre-register.",
+      "detail": "until then we need a coming soon page so clinics can pre-register",
+      "priority": "must"
+    }
+  ],
+  "checks": [
+    {
+      "key": "member_import",
+      "existing_setting": true,
+      "source_title": "How To Import Members Via CSV File",
+      "source_url": "https://support.brilliantdirectories.com/support/solutions/articles/5000558475-how-to-import-members-via-csv-file",
+      "note": "product setting covers this"
+    },
+    {
+      "key": "search_filters",
+      "existing_setting": false,
+      "source_title": "",
+      "source_url": "",
+      "note": "needs custom work"
+    },
+    {
+      "key": "map_search",
+      "existing_setting": false,
+      "source_title": "",
+      "source_url": "",
+      "note": "needs custom work"
+    },
+    {
+      "key": "membership_plans",
+      "existing_setting": false,
+      "source_title": "",
+      "source_url": "",
+      "note": "no help article found; estimated as custom"
+    },
+    {
+      "key": "payments",
+      "existing_setting": true,
+      "source_title": "Finance » Payment Settings - Setting Up A Payment Gateway",
+      "source_url": "https://support.brilliantdirectories.com/support/solutions/articles/5000673830-finance-payment-settings-setting-up-a-payment-gateway",
+      "note": "product setting covers this"
+    },
+    {
+      "key": "reviews",
+      "existing_setting": true,
+      "source_title": "Approving Member Reviews from the Admin",
+      "source_url": "https://support.brilliantdirectories.com/support/solutions/articles/5000682630-approving-member-reviews-from-the-admin",
+      "note": "product setting covers this"
+    },
+    {
+      "key": "multilingual",
+      "existing_setting": false,
+      "source_title": "",
+      "source_url": "",
+      "note": "needs custom work"
+    },
+    {
+      "key": "mobile_app",
+      "existing_setting": false,
+      "source_title": "",
+      "source_url": "",
+      "note": "needs custom work"
+    },
+    {
+      "key": "design_refresh",
+      "existing_setting": false,
+      "source_title": "",
+      "source_url": "",
+      "note": "needs custom work"
+    },
+    {
+      "key": "coming_soon",
+      "existing_setting": true,
+      "source_title": "How To Activate \"Staging Mode\" / \"Coming Soon\" Splash Page as the Homepage",
+      "source_url": "https://support.brilliantdirectories.com/support/solutions/articles/5000682657-how-to-activate-staging-mode-coming-soon-splash-page-as-the-homepage",
+      "note": "product setting covers this"
+    }
+  ],
+  "tasks": [
+    {
+      "key": "member_import",
+      "title": "Configure: Import existing listings from a spreadsheet",
+      "hours": 3.0,
+      "kind": "config"
+    },
+    {
+      "key": "search_filters",
+      "title": "Build: Search with filters",
+      "hours": 14.0,
+      "kind": "custom"
+    },
+    {
+      "key": "map_search",
+      "title": "Build: Map view of listings",
+      "hours": 16.0,
+      "kind": "custom"
+    },
+    {
+      "key": "membership_plans",
+      "title": "Build: Membership plans / tiers",
+      "hours": 10.0,
+      "kind": "custom"
+    },
+    {
+      "key": "payments",
+      "title": "Configure: Online payments (card gateway)",
+      "hours": 3.0,
+      "kind": "config"
+    },
+    {
+      "key": "reviews",
+      "title": "Configure: Member reviews and ratings",
+      "hours": 2.0,
+      "kind": "config"
+    },
+    {
+      "key": "multilingual",
+      "title": "Build: Second language (Spanish)",
+      "hours": 14.0,
+      "kind": "custom"
+    },
+    {
+      "key": "design_refresh",
+      "title": "Build: Homepage and design refresh",
+      "hours": 16.0,
+      "kind": "custom"
+    },
+    {
+      "key": "coming_soon",
+      "title": "Configure: Coming-soon page before launch",
+      "hours": 1.0,
+      "kind": "config"
+    },
+    {
+      "key": "qa",
+      "title": "Testing and launch checklist",
+      "hours": 11.8,
+      "kind": "custom"
+    },
+    {
+      "key": "pm",
+      "title": "Project calls and handover",
+      "hours": 4.0,
+      "kind": "custom"
+    }
+  ],
+  "questions": [
+    "What does 'better' mean here: faster, more filters, or more accurate results?",
+    "Can you share two or three websites whose look you like?",
+    "What would make it 'nice' for your members: look, speed, or fewer steps?",
+    "Who must find it easy (members, visitors or your staff), and what do they struggle with today?",
+    "Can you send a sample of the spreadsheet so we can check the columns before we quote the import?",
+    "Should every page be in both languages, or only public listings?",
+    "What budget range do you have in mind?"
+  ],
+  "out_of_scope": [
+    "Native mobile app (client said later)"
+  ],
+  "review_notes": [
+    "7 open questions: the estimate may move by ±25% until they are answered."
+  ],
+  "total_hours": 94.8,
+  "contingency_hours": 17.2
+}

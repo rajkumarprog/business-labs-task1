@@ -1,0 +1,14 @@
+Meeting 1 - Telangana Dental Association (written role-play transcript, 12 Dec 2026)
+Consultant (Rahul): Thanks for your time, Dr. Reddy. What do you need?
+Client (Dr. Reddy): We are moving our association website to a new platform. Our members are dentists across Telangana.
+Client (Dr. Reddy): Some guidelines and the case library must be only for members who are logged in. The public should not see them.
+Consultant (Rahul): How do you talk to members today?
+Client (Dr. Reddy): We send a monthly newsletter by copying emails into Gmail. We want to email all members from the website instead.
+Client (Dr. Reddy): Hospitals also ask us to share vacancies, so we would like a job board where clinics can post jobs.
+Consultant (Rahul): What happens to the old website?
+Client (Dr. Reddy): Many pages are linked from other sites, so the old links should redirect to the new pages.
+Client (Dr. Reddy): We also need Google Analytics so the committee can see visitor numbers.
+Client (Dr. Reddy): And the site must have the padlock, HTTPS. Members put their phone numbers in it.
+Consultant (Rahul): Budget and timing?
+Client (Dr. Reddy): Our budget is around 2 lakh rupees and we want to launch by June, before our annual conference.
+Consultant (Rahul): Great, I will prepare a scope.

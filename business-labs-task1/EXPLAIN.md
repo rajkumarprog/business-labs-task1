@@ -93,3 +93,84 @@ of questions waiting for an expert with a box to answer them.
 - **TF-IDF:** word-importance scoring used for search.
 - **Extractive answer:** quoting sentences from the source instead of generating new text.
 - **Human-in-the-loop:** a person answers what the bot can't, and the bot learns from it.
+
+
+# Task 2: Inbox Agent (`task2_inbox_agent/`)
+
+Read in this order.
+
+## `src/types.ts`
+The data shapes: `Email`, `Classification`, `BrainAnswer`, `Draft`, `Outcome`. `INTENTS` lists the 11 kinds of email.
+`AUTONOMY_ELIGIBLE` is the short list of kinds that may ever be sent without a human (how_to, account_access).
+*Reviewer question:* "Why can't refunds be automatic?" → money and anger cost the most when wrong; a human always decides.
+
+## `src/classify.ts`
+Keyword rules with weights. Each kind of email gets a score; the highest wins. Rules for refund and complaint come
+first, so they win ties. Also adds flags: prompt injection, legal/privacy, very long, unclear.
+*Reviewer question:* "Why not Claude for this?" → free, instant, and I can explain each decision; Claude is the next step once there are evals with a key.
+
+## `src/brain.ts`
+Calls Task 1's `POST /ask` with the email's question sentence. 8-second timeout, one retry, checks the response shape.
+If the Brain is down it returns `status: "unreachable"` instead of crashing.
+
+## `src/draft.ts`
+Builds the reply: greeting, an opener per kind of email, the Brain's answer and source link (for how-to, login, billing),
+then the sign-off. Uses the learned greeting and sign-off if there are any. With `ANTHROPIC_API_KEY` it asks Claude
+instead, with `prompts/draft_v1.md`, and falls back to the template if Claude fails.
+
+## `src/learn.ts`
+The core of Task 2.
+- `similarity()` = word-level edit distance turned into 0–1.
+- `outcomeKind()` = unchanged (≥ 0.98), light edit (≥ 0.8), heavy edit, or human-written.
+- `recordOutcome()` stores what happened, keeps the last 5 real replies as examples, and learns a greeting or
+  sign-off when the human used the same new one twice in a row. `forget()` undoes the last learned change.
+- `autonomyFor()` decides if a draft may go out alone: eligible kind, no flags, the Brain knew, 20 unchanged in a
+  row, and not a spot-check turn (every 5th).
+*Reviewer question:* "How does it lose its freedom?" → any edit resets the streak; a corrected spot check does too.
+
+## `src/agent.ts`
+Ties it together. `process()` = classify → ask Brain → draft → autonomy check (auto-sends if allowed).
+`humanSend()` = record what the human sent. `stats()` = numbers for the screen. State is saved to `data/state.json`.
+
+## `src/server.ts` and `public/index.html`
+A small web server (Node's built-in `http`) on port 8100 and one page: inbox on the left, email + draft on the right,
+Send / Write my own buttons, and a Learning stats page with an Undo button.
+
+## `src/evals.ts` and `test/agent.test.ts`
+`npm run eval` runs the 4 checks in EVALS.md and writes `evals/results.md`. `npm test` runs 6 tests: classification,
+injection flags, similarity, autonomy rules, learning + undo, and Brain-down behaviour.
+
+## `data/emails.json`
+The 50 test emails, each with the right kind (`label`) and, for how-to emails, the help article that answers it.
+
+
+# Task 3: Meeting to Scope of Work (`task3_scope_agents/`)
+
+## `scope/models.py`
+The objects the agents pass to each other: `Requirement` (what the client asked, in their words), `ProductCheck`
+(setting or custom, with the help article), `Task` (hours), `Scope` (everything for one version), `ChangeReport`.
+
+## `scope/catalogue.py`
+19 common features of a directory website. Each has words that reveal it, custom hours, config hours (if the
+product has a setting), and the question to ask the Knowledge Brain. `VAGUE` holds loose words and the question to ask about each.
+*Reviewer question:* "What if the client asks for something not in the list?" → it is missed. That is the known weakness; the fix is a Claude-based listener.
+
+## `scope/agents.py`
+One function per agent:
+- `chunk_transcript` splits long transcripts into overlapping windows.
+- `listen` reads only client lines, clause by clause, finds features, handles "maybe later" and "drop the…".
+- `clarify` writes questions for vague words, missing budget or launch date, import files and languages.
+- `check_product` calls Task 1's `POST /ask`; it trusts a "yes" only if the article title matches the feature.
+- `estimate` turns requests into tasks with hours, adds testing and project calls, and moves "later" items out of scope.
+- `review` adds 20% contingency on custom work and writes warnings.
+- `compare` produces the change report between two versions.
+
+## `scope/pipeline.py`
+`build_scope` runs the team. `run` writes, for each meeting in order: `scope_vN.md`, `proposal_vN_DRAFT.md` and
+(from meeting 2 on) `changes_vN.md`. `approve` is the only thing that writes `proposal_vN_FOR_CLIENT.md`.
+
+## `scope/web.py`
+The review screen on port 8200: list of projects; for each, the change report, scope and draft, plus an Approve button.
+
+## `run.py`, `evals/run_evals.py`, `tests/test_scope.py`, `transcripts/`
+One entry point (`python run.py`), the 41 eval cases in EVALS.md, 8 tests that use a fake Knowledge Brain, and the 3 written meeting transcripts.

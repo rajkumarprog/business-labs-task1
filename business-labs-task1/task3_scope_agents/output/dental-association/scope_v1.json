@@ -1,0 +1,149 @@
+{
+  "project": "dental-association",
+  "version": 1,
+  "requirements": [
+    {
+      "key": "members_only",
+      "title": "Members-only content",
+      "quote": "Some guidelines and the case library must be only for members who are logged in. The public should not see them.",
+      "detail": "some guidelines and the case library must be only for members who are logged in",
+      "priority": "must"
+    },
+    {
+      "key": "email_campaign",
+      "title": "Email newsletter to members",
+      "quote": "We send a monthly newsletter by copying emails into Gmail. We want to email all members from the website instead.",
+      "detail": "we want to email all members from the website instead",
+      "priority": "must"
+    },
+    {
+      "key": "job_board",
+      "title": "Job board",
+      "quote": "Hospitals also ask us to share vacancies, so we would like a job board where clinics can post jobs.",
+      "detail": "hospitals also ask us to share vacancies, so we would like a job board where clinics can post jobs",
+      "priority": "must"
+    },
+    {
+      "key": "redirects",
+      "title": "Redirect old website links",
+      "quote": "Many pages are linked from other sites, so the old links should redirect to the new pages.",
+      "detail": "many pages are linked from other sites, so the old links should redirect to the new pages",
+      "priority": "must"
+    },
+    {
+      "key": "analytics",
+      "title": "Google Analytics tracking",
+      "quote": "We also need Google Analytics so the committee can see visitor numbers.",
+      "detail": "we also need google analytics so the committee can see visitor numbers",
+      "priority": "must"
+    },
+    {
+      "key": "ssl",
+      "title": "Secure site (HTTPS)",
+      "quote": "And the site must have the padlock, HTTPS. Members put their phone numbers in it.",
+      "detail": "and the site must have the padlock, https",
+      "priority": "must"
+    }
+  ],
+  "checks": [
+    {
+      "key": "members_only",
+      "existing_setting": true,
+      "source_title": "Members-Only Content",
+      "source_url": "https://support.brilliantdirectories.com/support/solutions/articles/5000682638-members-only-content",
+      "note": "product setting covers this"
+    },
+    {
+      "key": "email_campaign",
+      "existing_setting": true,
+      "source_title": "Can I Send A Mass Email Campaign Using Brilliant Directories?",
+      "source_url": "https://support.brilliantdirectories.com/support/solutions/articles/5000558357-can-i-send-a-mass-email-campaign-using-brilliant-directories-",
+      "note": "product setting covers this"
+    },
+    {
+      "key": "job_board",
+      "existing_setting": false,
+      "source_title": "",
+      "source_url": "",
+      "note": "needs custom work"
+    },
+    {
+      "key": "redirects",
+      "existing_setting": true,
+      "source_title": "301 Redirects",
+      "source_url": "https://support.brilliantdirectories.com/support/solutions/articles/5000682632-301-redirects",
+      "note": "product setting covers this"
+    },
+    {
+      "key": "analytics",
+      "existing_setting": true,
+      "source_title": "Installing Google Analytics Tracking Code (easy method)",
+      "source_url": "https://support.brilliantdirectories.com/support/solutions/articles/5000682660-installing-google-analytics-tracking-code-easy-method-",
+      "note": "product setting covers this"
+    },
+    {
+      "key": "ssl",
+      "existing_setting": true,
+      "source_title": "SSL / HTTPS FAQ",
+      "source_url": "https://support.brilliantdirectories.com/support/solutions/articles/5000665570-ssl-https-faq",
+      "note": "product setting covers this"
+    }
+  ],
+  "tasks": [
+    {
+      "key": "members_only",
+      "title": "Configure: Members-only content",
+      "hours": 2.0,
+      "kind": "config"
+    },
+    {
+      "key": "email_campaign",
+      "title": "Configure: Email newsletter to members",
+      "hours": 3.0,
+      "kind": "config"
+    },
+    {
+      "key": "job_board",
+      "title": "Build: Job board",
+      "hours": 30.0,
+      "kind": "custom"
+    },
+    {
+      "key": "redirects",
+      "title": "Configure: Redirect old website links",
+      "hours": 2.0,
+      "kind": "config"
+    },
+    {
+      "key": "analytics",
+      "title": "Configure: Google Analytics tracking",
+      "hours": 1.0,
+      "kind": "config"
+    },
+    {
+      "key": "ssl",
+      "title": "Configure: Secure site (HTTPS)",
+      "hours": 1.0,
+      "kind": "config"
+    },
+    {
+      "key": "qa",
+      "title": "Testing and launch checklist",
+      "hours": 5.8,
+      "kind": "custom"
+    },
+    {
+      "key": "pm",
+      "title": "Project calls and handover",
+      "hours": 4.0,
+      "kind": "custom"
+    }
+  ],
+  "questions": [
+    "Roughly how many do you mean?"
+  ],
+  "out_of_scope": [],
+  "review_notes": [],
+  "total_hours": 48.8,
+  "contingency_hours": 8.0
+}

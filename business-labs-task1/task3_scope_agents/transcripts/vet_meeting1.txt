@@ -1,0 +1,21 @@
+Meeting 1 - VetFinder Spain (written role-play transcript, 10 Dec 2026)
+Consultant (Rahul): Thanks for joining, Olga. Tell me about the project.
+Client (Olga): We want to build an online directory of veterinary clinics across Spain. Pet owners should be able to find a clinic near them quickly.
+Consultant (Rahul): How many clinics do you have today?
+Client (Olga): About 300. They are all in an Excel spreadsheet, so we need to import them instead of typing them one by one.
+Consultant (Rahul): Good. How will visitors find a clinic?
+Client (Olga): The search has to be better than the one on our old site. People complain it is slow and they cannot find anything.
+Client (Olga): We would also like a map so people can see the clinics around them.
+Consultant (Rahul): Will clinics pay to be listed?
+Client (Olga): Yes. We want three membership tiers: a free plan, a silver plan and a gold plan with a featured position. Clinics must be able to pay online with Stripe.
+Consultant (Rahul): And pet owners, can they leave feedback?
+Client (Olga): Yes, we need reviews with stars, but we want to approve them before they appear.
+Consultant (Rahul): Which languages?
+Client (Olga): Most of our users speak Spanish, so the site should be in Spanish and English.
+Consultant (Rahul): Anything for phones?
+Client (Olga): A mobile app would be nice, maybe later, next year. Not now.
+Consultant (Rahul): What about the look of the site?
+Client (Olga): It should look modern and be easy to use. Our current site looks old.
+Consultant (Rahul): When do you want to go live?
+Client (Olga): We want to launch by March. Until then we need a coming soon page so clinics can pre-register.
+Consultant (Rahul): Thanks, Olga. I will send a scope and an estimate after this call.

@@ -1,0 +1,12 @@
+Meeting 2 - VetFinder Spain follow-up (written role-play transcript, 13 Dec 2026)
+Consultant (Rahul): Olga, thanks for reading the first scope. What would you like to change?
+Client (Olga): We talked with our board. We do not need the mobile app at all, so drop the mobile app completely.
+Client (Olga): For search, we now know what we want: people must filter by city, by specialty like exotic animals, and by emergency opening hours.
+Consultant (Rahul): Understood. Anything new?
+Client (Olga): Yes, two things. Clinics want to run webinars for pet owners, so we need event booking with dates and places.
+Client (Olga): And every new clinic that signs up should go into our HubSpot CRM automatically.
+Consultant (Rahul): And the membership plans?
+Client (Olga): Keep it simpler: only two tiers now, a free plan and one paid plan.
+Consultant (Rahul): Is the budget the same?
+Client (Olga): Our budget is about 4 lakh rupees for the first phase. The March launch is still fixed.
+Consultant (Rahul): I will update the scope and show you exactly what changed.
